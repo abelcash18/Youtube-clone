@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Clone</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" crossorigin href="/assets/index-D6Zz-Yp3.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <button class="menu-btn" id="menuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="logo" onclick="goHome()">
+                <i class="fab fa-youtube"></i>
+                <span>YouTube</span>
+            </div>
+        </div>
+        
+        <div class="header-center">
+            <div class="search-box">
+                <input type="text" placeholder="Search" id="searchInput">
+                <button class="search-btn" onclick="searchVideos()">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            <button class="mic-btn">
+                <i class="fas fa-microphone"></i>
+            </button>
+        </div>
+        
+        <div class="header-right">
+            <button class="icon-btn"><i class="fas fa-video"></i></button>
+            <button class="icon-btn"><i class="fas fa-bell"></i></button>
+            <button class="icon-btn"><i class="fas fa-plus"></i></button>
+            <div class="user-avatar" onclick="toggleUserMenu()">U</div>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-section">
+            <div class="sidebar-item active" onclick="goHome()">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </div>
+            <div class="sidebar-item">
+                <i class="fas fa-fire"></i>
+                <span>Trending</span>
+            </div>
+            <div class="sidebar-item">
+                <i class="fas fa-photo-video"></i>
+                <span>Subscriptions</span>
+            </div>
+        </div>
+        <div class="sidebar-section">
+            <div class="sidebar-item">
+                <i class="fas fa-history"></i>
+                <span>History</span>
+            </div>
+            <div class="sidebar-item">
+                <i class="fas fa-clock"></i>
+                <span>Watch Later</span>
+            </div>
+            <div class="sidebar-item">
+                <i class="fas fa-thumbs-up"></i>
+                <span>Liked Videos</span>
+            </div>
+        </div>
+        <div class="sidebar-section">
+            <h3>Subscriptions</h3>
+            <div class="sidebar-item">
+                <div class="channel-avatar">T</div>
+                <span>Tech Channel</span>
+            </div>
+            <div class="sidebar-item">
+                <div class="channel-avatar">M</div>
+                <span>Music Vibe</span>
+            </div>
+            <div class="sidebar-item">
+                <div class="channel-avatar">G</div>
+                <span>Gaming Hub</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <div id="homePage">
+            <!-- Categories -->
+            <div class="categories">
+                <button class="category-btn active">All</button>
+                <button class="category-btn">Music</button>
+                <button class="category-btn">Gaming</button>
+                <button class="category-btn">Sports</button>
+                <button class="category-btn">News</button>
+                <button class="category-btn">Technology</button>
+                <button class="category-btn">Education</button>
+                <button class="category-btn">Entertainment</button>
+            </div>
+            
+            <!-- Video Grid -->
+            <div class="video-grid" id="videoGrid"></div>
+        </div>
+
+        <!-- Video Player Page -->
+        <div id="videoPlayerPage" class="hidden">
+            <div class="player-container">
+                <div class="video-player" id="videoPlayerContainer">
+                    <div id="youtube-player"></div>
+                </div>
+                <div class="video-info">
+                    <h1 id="videoTitle">Video Title</h1>
+                    <div class="video-stats">
+                        <span id="videoViews">1.2M views</span> • 
+                        <span id="videoDate">2 days ago</span>
+                    </div>
+                    <div class="video-actions">
+                        <div class="action-buttons">
+                            <button class="action-btn" onclick="likeVideo()">
+                                <i class="fas fa-thumbs-up"></i>
+                                <span id="likeCount">25K</span>
+                            </button>
+                            <button class="action-btn" onclick="dislikeVideo()">
+                                <i class="fas fa-thumbs-down"></i>
+                                <span>Dislike</span>
+                            </button>
+                            <button class="action-btn" onclick="shareVideo()">
+                                <i class="fas fa-share"></i>
+                                <span>Share</span>
+                            </button>
+                            <button class="action-btn" onclick="saveVideo()">
+                                <i class="fas fa-bookmark"></i>
+                                <span>Save</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="channel-section">
+                        <div class="channel-info">
+                            <div class="channel-avatar-lg" id="channelAvatar">T</div>
+                            <div class="channel-details">
+                                <h3 id="channelName">Tech Channel</h3>
+                                <span id="subscriberCount">1.5M subscribers</span>
+                            </div>
+                        </div>
+                        <button class="subscribe-btn" onclick="toggleSubscribe()">Subscribe</button>
+                    </div>
+                    <div class="video-description">
+                        <p id="videoDescription">This is an amazing video that showcases incredible content. Watch until the end!</p>
+                    </div>
+                </div>
+
+                <!-- Comments Section -->
+                <div class="comments-section">
+                    <h3><span id="commentCount">1,234</span> Comments</h3>
+                    <div class="comment-input">
+                        <div class="user-avatar">U</div>
+                        <input type="text" placeholder="Add a comment..." id="commentInput">
+                        <button onclick="postComment()">Comment</button>
+                    </div>
+                    <div class="comments-list" id="commentsList"></div>
+                </div>
+            </div>
+            
+            <!-- Related Videos -->
+            <div class="related-videos">
+                <h3>Related Videos</h3>
+                <div id="relatedVideos"></div>
+            </div>
+        </div>
+
+        <!-- Channel Page -->
+        <div id="channelPage" class="hidden">
+            <div class="channel-banner">
+                <div class="channel-banner-img"></div>
+            </div>
+            <div class="channel-header">
+                <div class="channel-avatar-xl" id="channelPageAvatar">T</div>
+                <div class="channel-header-info">
+                    <h1 id="channelPageName">Tech Channel</h1>
+                    <p id="channelPageHandle">@techchannel • 1.5M subscribers • 500 videos</p>
+                </div>
+                <button class="subscribe-btn-lg" onclick="toggleSubscribe()">Subscribe</button>
+                <button class="join-btn">Join</button>
+            </div>
+            <div class="channel-tabs">
+                <button class="channel-tab active">Home</button>
+                <button class="channel-tab">Videos</button>
+                <button class="channel-tab">Playlists</button>
+                <button class="channel-tab">Community</button>
+                <button class="channel-tab">Channels</button>
+                <button class="channel-tab">About</button>
+            </div>
+            <div class="channel-content">
+                <div class="video-grid" id="channelVideos"></div>
+            </div>
+        </div>
+
+        <!-- Upload Modal -->
+        <div id="uploadModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Upload Video</h2>
+                    <button class="close-btn" onclick="closeUploadModal()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="upload-area" id="uploadArea">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Drag and drop files here or click to browse</p>
+                        <input type="file" id="fileInput" accept="video/*" onchange="handleFileSelect(event)">
+                    </div>
+                    <div class="upload-form">
+                        <input type="text" placeholder="Video title" id="uploadTitle">
+                        <textarea placeholder="Description" id="uploadDescription"></textarea>
+                        <input type="text" placeholder="Tags (comma separated)" id="uploadTags">
+                        <select id="uploadCategory">
+                            <option value="">Select Category</option>
+                            <option value="music">Music</option>
+                            <option value="gaming">Gaming</option>
+                            <option value="sports">Sports</option>
+                            <option value="news">News</option>
+                            <option value="technology">Technology</option>
+                            <option value="education">Education</option>
+                            <option value="entertainment">Entertainment</option>
+                        </select>
+                        <button class="upload-btn" onclick="uploadVideo()">Upload</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Results Page -->
+        <div id="searchPage" class="hidden">
+            <h2>Search Results</h2>
+            <div class="video-grid" id="searchResults"></div>
+        </div>
+    </main>
+
+    <!-- User Menu Dropdown -->
+    <div class="user-menu hidden" id="userMenu">
+        <div class="user-menu-header">
+            <div class="user-avatar-lg">U</div>
+            <div>
+                <h4>User Name</h4>
+                <p>@username</p>
+            </div>
+        </div>
+        <div class="user-menu-items">
+            <div class="user-menu-item">
+                <i class="fas fa-user"></i>
+                <span>Your Channel</span>
+            </div>
+            <div class="user-menu-item">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </div>
+            <div class="user-menu-item">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Sign Out</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast hidden" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
